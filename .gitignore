@@ -1,0 +1,6 @@
+cat << 'EOF' > .gitignore
+scripts/.env
+*.tar.gz
+*.sql
+*.sha256
+EOF
