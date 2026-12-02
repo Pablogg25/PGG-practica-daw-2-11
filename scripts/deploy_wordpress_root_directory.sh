@@ -12,6 +12,9 @@ rm -rf /var/www/html/* /var/www/html/.htaccess
 cp -r /tmp/wordpress/* /var/www/html/
 rm -rf /tmp/latest-es_ES.tar.gz /tmp/wordpress
 
+# Asegurar que el servicio MySQL está activo antes de conectarse
+systemctl start mysql
+
 # 2. Crear la base de datos y el usuario en MySQL (idempotente)
 mysql -u root << EOF
 CREATE DATABASE IF NOT EXISTS \`$WORDPRESS_DB_NAME\` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -49,15 +52,4 @@ cp ../htaccess/wp-admin_htaccess.tpl /var/www/html/wp-admin/.htaccess
 sed -i "s/PUT_YOUR_ADMIN_IP_HERE/$IP_ADMIN/g" /var/www/html/wp-admin/.htaccess
 
 mkdir -p /var/www/html/wp-content/uploads
-cp ../htaccess/wp-content_uploads_htaccess.tpl /var/www/html/wp-content/uploads/.htaccess
-sed -i "s/PUT_YOUR_ADMIN_IP_HERE/$IP_ADMIN/g" /var/www/html/wp-content/uploads/.htaccess
-
-# 5. Ajustar propietario y permisos seguros
-chown -R www-data:www-data /var/www/html
-find /var/www/html -type d -exec chmod 755 {} \;
-find /var/www/html -type f -exec chmod 644 {} \;
-chmod 640 /var/www/html/wp-config.php
-
-# 6. Validar y recargar Apache
-apache2ctl configtest
-systemctl reload apache2
+cp ../htaccess/wp-content_uploads_htaccess.tpl /var/www/html/wp-content/
