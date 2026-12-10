@@ -1,0 +1,4 @@
+# Impedir ejecucion de scripts PHP dentro de uploads
+<FilesMatch "\.(php|phtml|php3|php4|php5|php7)$">
+    Require all denied
+</FilesMatch>
