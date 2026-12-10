@@ -10,7 +10,7 @@ SQL_FILE="/tmp/${DB_NAME}_${TIMESTAMP}.sql"
 ARCHIVE_FILE="$BACKUP_DIR/wp_backup_${TIMESTAMP}.tar.gz"
 
 # 1. Volcado de la base de datos
-mysqldump -u "$DB_USER" -p"$DB_PASSWORD" -h "$DB_HOST" "$DB_NAME" > "$SQL_FILE"
+mysqldump --no-tablespaces -u "$DB_USER" -p"$DB_PASSWORD" -h "$DB_HOST" "$DB_NAME" > "$SQL_FILE"
 
 # 2. Empaquetado conjunto de archivos web + dump SQL
 tar -czf "$ARCHIVE_FILE" -C "$WEB_ROOT" . -C /tmp "$(basename "$SQL_FILE")"
