@@ -214,3 +214,14 @@ curl -sk https://IP_COMPAÑERO/ | grep -c 184.194.205.232
 - José Juan Sánchez Hernández. *Práctica 1.6: Instalación de WordPress en AWS EC2*. Implantación de Aplicaciones Web.
 - Documentación oficial de WordPress, OpenSSL y WP-CLI.
 - Este trabajo se distribuye bajo licencia **Creative Commons Reconocimiento-NoComercial-CompartirIgual 4.0 (CC BY-NC-SA 4.0)**.
+
+## EVIDENCIAS
+![Backup WordPress](captura/3.png)
+
+![Backup WordPress](captura/4.png)
+
+![Backup WordPress](captura/5png)
+
+![Backup WordPress](captura/6.png)
+
+![Backup WordPress](captura/7.png)
